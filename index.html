@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet & Loan Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<link rel="stylesheet" href="style.css">
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>💰 Wallet & Loan Manager</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn black" id="exportCSV">⬇ Export CSV</button>
+        <button class="btn ghost" id="exportJSON">Export JSON</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <select id="type">
+        <option value="lend">I Lent Money (They Owe Me)</option>
+        <option value="borrow">I Borrowed Money (I Owe Them)</option>
+      </select>
+      <input id="person" placeholder="Person Name">
+      <input id="amount" type="number" placeholder="Amount (Rs)">
+      <input id="date" type="date">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn lend" id="add">Add Entry</button>
+        <button class="btn ghost" id="clearAll">Clear All</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <input id="search" placeholder="Search Person...">
+      <table>
+        <thead>
+          <tr>
+            <th>Person</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+
+    <div class="summary">
+      <div class="box">
+        <h3>Total Lent</h3>
+        <p id="totalLent">Rs 0</p>
+      </div>
+      <div class="box">
+        <h3>Total Borrowed</h3>
+        <p id="totalBorrow">Rs 0</p>
+      </div>
+      <div class="box">
+        <h3>Net Balance</h3>
+        <p id="balance">Rs 0</p>
+      </div>
+    </div>
+
+  </div>
+  <script src="js.js"></script>
+</body>
+
+</html>
